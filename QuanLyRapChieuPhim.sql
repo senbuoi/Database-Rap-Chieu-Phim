@@ -40,8 +40,7 @@ CREATE TABLE Phim (
     ThoiLuongPhim SMALLINT NOT NULL CHECK (ThoiLuongPhim > 0),
     NhanTuoi VARCHAR(10) NOT NULL,
     NgayKhoiChieu DATE NOT NULL,
-    NgayKetThuc DATE,
-    CHECK (NgayKetThuc IS NULL OR NgayKetThuc >= NgayKhoiChieu)
+    TrangThaiChieu ENUM('SAP_CHIEU', 'DANG_CHIEU', 'NGUNG_CHIEU') NOT NULL
 );
 
 CREATE TABLE TheLoai (

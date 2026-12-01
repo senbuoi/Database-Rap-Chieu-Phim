@@ -1,16 +1,15 @@
 -- MySQL 8 | Chọn CSDL rồi chạy từng câu độc lập.
 USE QuanLyRapChieuPhim;
 SET NAMES utf8mb4;
--- Câu 1 và 5 xét phim đang chiếu vào ngày lập hóa đơn mới nhất; câu 7 xét tháng chứa ngày đó.
+-- Câu 1 và 5 lọc theo trạng thái chiếu của phim. Câu 7 xét tháng của hóa đơn mới nhất.
 -- Doanh thu vé tính theo ngày chiếu. TIMESTAMPADD cộng phút bắt đầu vào ngày chiếu.
 
 -- 1. Phim kinh dị đang chiếu, dài hơn 100 phút
 SELECT p.TenPhim, p.ThoiLuongPhim
 FROM Phim p JOIN PhimTheLoai USING (MaPhim)
 JOIN TheLoai t USING (MaTheLoai)
-CROSS JOIN (SELECT DATE(MAX(NgayLap)) AS Ngay FROM HoaDon) d
 WHERE t.TenTheLoai = 'Kinh dị' AND p.ThoiLuongPhim > 100
-  AND d.Ngay >= p.NgayKhoiChieu AND (p.NgayKetThuc IS NULL OR d.Ngay <= p.NgayKetThuc);
+  AND p.TrangThaiChieu = 'DANG_CHIEU';
 
 -- 2. Ghế đã đặt và ghế trống của SC102
 -- INNER JOIN lấy ghế trong phòng. LEFT JOIN giữ cả ghế chưa có vé.
@@ -50,8 +49,7 @@ WITH HoaDonPhim AS (
 SELECT p.TenPhim, COALESCE(SUM(c.Tien), 0) AS DoanhThuCombo
 FROM Phim p LEFT JOIN HoaDonPhim USING (MaPhim)
 LEFT JOIN Combo c USING (MaHoaDon)
-CROSS JOIN (SELECT DATE(MAX(NgayLap)) AS Ngay FROM HoaDon) d
-WHERE d.Ngay >= p.NgayKhoiChieu AND (p.NgayKetThuc IS NULL OR d.Ngay <= p.NgayKetThuc)
+WHERE p.TrangThaiChieu = 'DANG_CHIEU'
 GROUP BY p.MaPhim, p.TenPhim;
 
 -- 6. Thành viên đã mua vé tại quầy và chưa từng mua vé online

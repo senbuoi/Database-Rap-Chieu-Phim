@@ -1,3 +1,4 @@
+USE QuanLyRapChieuPhim;
 
 INSERT INTO CumRap (MaCum, TenCum) VALUES
 ('LM', 'CGV Landmark'), ('TD', 'Rạp Thủ Đức');
@@ -17,11 +18,11 @@ INSERT INTO Ghe (MaGhe, MaPhong, MaLoaiGhe, HangGhe, SoGhe) VALUES
 ('P3A1','P3','T','A',1), ('P3A2','P3','T','A',2), ('P3A3','P3','T','A',3),
 ('P3B1','P3','V','B',1), ('P3B2','P3','V','B',2), ('P3C1','P3','D','C',1);
 
-INSERT INTO Phim (MaPhim, TenPhim, ThoiLuongPhim, NhanTuoi, NgayKhoiChieu, NgayKetThuc) VALUES
-('F1','Căn phòng thứ bảy',110,'T18','2026-09-01','2026-10-15'),
-('F2','Mùa hè trên mây',95,'P','2026-08-20','2026-10-01'),
-('F3','Ga cuối',105,'T16','2026-09-03',NULL),
-('F4','Bóng tối cũ',115,'T18','2026-08-01','2026-08-31');
+INSERT INTO Phim (MaPhim, TenPhim, ThoiLuongPhim, NhanTuoi, NgayKhoiChieu, TrangThaiChieu) VALUES
+('F1','Căn phòng thứ bảy',110,'T18','2026-09-01','DANG_CHIEU'),
+('F2','Mùa hè trên mây',95,'P','2026-08-20','DANG_CHIEU'),
+('F3','Ga cuối',105,'T16','2026-09-03','DANG_CHIEU'),
+('F4','Bóng tối cũ',115,'T18','2026-08-01','NGUNG_CHIEU');
 
 INSERT INTO TheLoai (MaTheLoai, TenTheLoai) VALUES
 ('KD','Kinh dị'), ('TL','Tâm lý'), ('HH','Hoạt hình'), ('PL','Phiêu lưu');
@@ -89,3 +90,4 @@ INSERT INTO ChiTietMon (MaHoaDon, MaMon, SoLuong, DonGiaBan) VALUES
 ('HD04','CB',2,65000), ('HD04','N',1,15000),
 ('HD05','CB',1,65000), ('HD06','B',1,35000);
 COMMIT;
+
